@@ -1,0 +1,42 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+license = "MIT"
+repository = "https://github.com/v14/spotium-player"
+publish = false
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"
+
+# Decoding and decryption are too slow to test unoptimised.
+[profile.dev.package."*"]
+opt-level = 2
+
+[patch.crates-io]
+# Spotifast's fixes to playback, and the DJ's spoken clips on top of them.
+librespot-audio = { git = "https://github.com/v14/librespot", rev = "395eb15" }
+librespot-connect = { git = "https://github.com/v14/librespot", rev = "395eb15" }
+librespot-core = { git = "https://github.com/v14/librespot", rev = "395eb15" }
+librespot-metadata = { git = "https://github.com/v14/librespot", rev = "395eb15" }
+librespot-oauth = { git = "https://github.com/v14/librespot", rev = "395eb15" }
+librespot-playback = { git = "https://github.com/v14/librespot", rev = "395eb15" }
+librespot-protocol = { git = "https://github.com/v14/librespot", rev = "395eb15" }
+# Both as Spotifast carries them.
+cpal = { git = "https://github.com/crmne/cpal", rev = "fcd8b6ebee9d822426fa8d6839cdd89af6e0d491" }
+hyper-proxy2 = { git = "https://github.com/crmne/hyper-proxy2", rev = "efca4811371ddae81c06be168de54194938d70b1" }
+# zgx's own fixes to what it stands on, which its crates cannot carry.
+accesskit_atspi_common = { git = "https://github.com/zeronsh/zgx", tag = "v0.4.1" }
+accesskit_consumer = { git = "https://github.com/zeronsh/zgx", tag = "v0.4.1" }
+accesskit_macos = { git = "https://github.com/zeronsh/zgx", tag = "v0.4.1" }
+accesskit_unix = { git = "https://github.com/zeronsh/zgx", tag = "v0.4.1" }
+accesskit_windows = { git = "https://github.com/zeronsh/zgx", tag = "v0.4.1" }
+wgpu-hal = { git = "https://github.com/zeronsh/zgx", tag = "v0.4.1" }
+winit = { git = "https://github.com/zeronsh/zgx", tag = "v0.4.1" }

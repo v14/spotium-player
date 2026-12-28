@@ -1,0 +1,72 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_INCREMENTAL: 0
+  CARGO_PROFILE_DEV_DEBUG: 0
+  CARGO_TERM_COLOR: always
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - run: cargo fmt --all --check
+      - run: cargo clippy --locked --workspace --all-targets -- -D warnings
+
+  test:
+    name: Tests
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - run: cargo test --locked --workspace
+
+  app:
+    name: App
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - run: cargo build --locked --release
+      - run: packaging/macos/bundle.sh target/release/spotium "$RUNNER_TEMP/Spotium.app" 0.1.0
+
+  interface:
+    name: Interface
+    runs-on: macos-26
+    timeout-minutes: 30
+    env:
+      ZGX: v0.4.1
+      LUAU_LSP: 1.70.1
+    steps:
+      - uses: actions/checkout@v7
+      - name: Get zgx and luau-lsp
+        run: |
+          mkdir -p "$RUNNER_TEMP/tools" && cd "$RUNNER_TEMP/tools"
+          curl -fsSLO "https://github.com/zeronsh/zgx/releases/download/$ZGX/zgx-aarch64-apple-darwin"
+          curl -fsSLO "https://github.com/zeronsh/zgx/releases/download/$ZGX/zgx-aarch64-apple-darwin.sha256"
+          test "$(shasum -a 256 zgx-aarch64-apple-darwin | cut -d' ' -f1)" = "$(cut -d' ' -f1 zgx-aarch64-apple-darwin.sha256)"
+          mv zgx-aarch64-apple-darwin zgx && chmod +x zgx
+          curl -fsSL -o luau-lsp.zip "https://github.com/JohnnyMorganz/luau-lsp/releases/download/$LUAU_LSP/luau-lsp-macos.zip"
+          unzip -q luau-lsp.zip && chmod +x luau-lsp
+          pwd >> "$GITHUB_PATH"
+      - run: zgx check .
+        working-directory: ui
+      - run: zgx lint .
+        working-directory: ui
+      - run: zgx test
+        working-directory: ui

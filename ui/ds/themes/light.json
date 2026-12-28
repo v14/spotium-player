@@ -1,0 +1,53 @@
+{
+	"name": "spotium-light",
+	"type": "light",
+	"extends": "zgx-light",
+	"tokens": {
+		"background": "#e9e9eccc",
+		"popover.bg": "#ffffff",
+		"surface": { "sunken": "#0000000d", "base": "#ffffff66", "raised": "#ffffffc7", "overlay": "#fcfcfde6" },
+		"text": {
+			"primary": "#1b1b1d",
+			"secondary": "alpha({text.primary}, 0.68)",
+			"tertiary": "alpha({text.primary}, 0.63)",
+			"disabled": "alpha({text.primary}, 0.28)"
+		},
+		"border": "#00000024",
+		"border.subtle": "#00000017",
+		"border.strong": "#0000002e",
+		"accent": "#0b7a53",
+		"accent.hover": "#086644",
+		"accent.text": "#ffffff",
+		"hover": "#0000000a",
+		"pressed": "#00000012",
+		"focus.ring": "alpha({accent}, 0.6)",
+		"shadow": { "sm": "0 1 2 0 #0000000f", "md": "0 4 12 0 #00000014", "lg": "0 12 32 0 #0000001f" },
+		"scrollbar": { "thumb": "#0000002e", "thumb.active": "#00000057", "track": "#00000000" },
+		"app": {
+			"wash": "#fdfdfdcc",
+			"page": "#ffffff",
+			"panel": "#ffffff8c",
+			"glass": "#fbfbfc99",
+			"bar": "#fbfbfcd1",
+			"island": "#fdfdfeb8",
+			"island.edge": "#0000001a",
+			"island.shadow": "0 14 40 0 #0000002e",
+			"selected": "#00000014",
+			"well": "#0000000f",
+			"field": "#0000000a",
+			"field.hover": "#00000012",
+			"primary": "#1b1b1d",
+			"primary.hover": "#2d2d31",
+			"primary.pressed": "#000000",
+			"primary.text": "#ffffff",
+			"quiet": "#0000000d",
+			"quiet.hover": "#00000014",
+			"quiet.pressed": "#0000001c",
+			"heart": "#d6284c",
+			"danger": "#c62828",
+			"groove": "#00000021",
+			"menu": "#fbfbfc",
+			"pane": "#fbfbfcf5"
+		}
+	}
+}

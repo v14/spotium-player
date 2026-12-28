@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key><string>Spotium</string>
+    <key>CFBundleDisplayName</key><string>Spotium</string>
+    <key>CFBundleIdentifier</key><string>dev.v14.spotium</string>
+    <key>CFBundleExecutable</key><string>Spotium</string>
+    <key>CFBundleIconFile</key><string>Spotium</string>
+    <key>CFBundleIconName</key><string>Spotium</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleShortVersionString</key><string>__VERSION__</string>
+    <key>CFBundleVersion</key><string>__VERSION__</string>
+    <key>LSMinimumSystemVersion</key><string>12.0</string>
+    <key>LSApplicationCategoryType</key><string>public.app-category.music</string>
+    <key>NSHighResolutionCapable</key><true/>
+    <key>NSSupportsAutomaticGraphicsSwitching</key><true/>
+    <!-- `spotify` too, so the listener can choose Spotium for those links in
+         its settings. Until then they stay with the app that has them. -->
+    <key>CFBundleURLTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleURLName</key><string>dev.v14.spotium</string>
+            <key>CFBundleTypeRole</key><string>Viewer</string>
+            <key>CFBundleURLSchemes</key><array><string>spotium</string></array>
+        </dict>
+        <dict>
+            <key>CFBundleURLName</key><string>dev.v14.spotium.spotify</string>
+            <key>CFBundleTypeRole</key><string>Viewer</string>
+            <key>LSHandlerRank</key><string>Alternate</string>
+            <key>CFBundleURLSchemes</key><array><string>spotify</string></array>
+        </dict>
+    </array>
+    <key>NSLocalNetworkUsageDescription</key><string>Find Spotify Connect and Google Cast speakers on your local network.</string>
+    <key>NSBonjourServices</key>
+    <array>
+        <string>_spotify-connect._tcp</string>
+        <string>_googlecast._tcp</string>
+    </array>
+</dict>
+</plist>

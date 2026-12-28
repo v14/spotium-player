@@ -1,0 +1,12 @@
+{
+	"title": "Spotium",
+	"width": 1280,
+	"height": 820,
+	"min_width": 760,
+	"min_height": 520,
+	"titlebar": "inset",
+	"traffic_lights": { "x": 22, "y": 27 },
+	"glass": { "material": "liquid" },
+	"frame_autosave": true,
+	"app_id": "spotium"
+}

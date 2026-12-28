@@ -1,0 +1,54 @@
+[package]
+name = "spotium"
+description = "Spotium: a small, smooth Spotify app"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+spotium-engine = { path = "../engine" }
+zgx = { version = "0.4.1", default-features = false }
+zgx-desktop = "0.4.1"
+zgx-script = "0.4.1"
+# Only what puts a window around a script. Its own fetcher and sockets stay
+# out: pictures come through the engine's cache.
+zgx-run = { version = "0.4.1", default-features = false, features = ["mimalloc"] }
+fastframe-file = { git = "https://github.com/crmne/fastframe", tag = "v0.19.0" }
+fastframe-log = { git = "https://github.com/crmne/fastframe", tag = "v0.19.0" }
+# The media keys and the system's Now Playing.
+fastframe-now-playing = { git = "https://github.com/crmne/fastframe", tag = "v0.19.0" }
+# Whether there is a network, and when the Mac goes to sleep.
+fastframe-power = { git = "https://github.com/crmne/fastframe", tag = "v0.19.0" }
+# The names of the fonts installed, to choose one of. zgx reads them with it
+# too, but does not say them.
+fontdb = "0.23"
+# Reads and shrinks the listener's own background picture. The engine has the
+# same crate for covers; TIFF is only for this, from a decoder `image` brings.
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "bmp", "webp", "gif", "tiff"] }
+jiff = "0.2"
+log = "0.4"
+# Draws the QR code of a Jam's invitation. Tiny, and without dependencies.
+qrcodegen = "1.8"
+rand = "0.9"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Starting with the Mac, as a login item.
+fastframe-autostart = { git = "https://github.com/crmne/fastframe", tag = "v0.19.0" }
+
+# The menu bar item, the Dock menu, notifications, links and staying awake,
+# which zgx has nothing for. The versions are the ones zgx is built with.
+[target.'cfg(target_os = "macos")'.dependencies]
+block2 = "0.6"
+objc2 = "=0.6.4"
+objc2-app-kit = { version = "=0.3.2", default-features = false, features = ["std", "block2", "NSAppearance", "NSApplication", "NSBitmapImageRep", "NSButton", "NSControl", "NSGraphics", "NSImage", "NSImageRep", "NSMenu", "NSMenuItem", "NSResponder", "NSStatusBar", "NSStatusBarButton", "NSStatusItem", "NSView", "NSWorkspace"] }
+objc2-foundation = { version = "=0.3.2", default-features = false, features = ["std", "block2", "NSArray", "NSBundle", "NSData", "NSError", "NSGeometry", "NSObject", "NSProcessInfo", "NSString", "NSURL"] }
+objc2-user-notifications = { version = "=0.3.2", default-features = false, features = ["std", "block2", "UNNotification", "UNNotificationContent", "UNNotificationRequest", "UNNotificationResponse", "UNNotificationTrigger", "UNUserNotificationCenter"] }
+
+[features]
+# zgx's devtools, for development builds only: `zgx inspect` can drive an app
+# built with it.
+inspect = ["zgx-run/inspect"]

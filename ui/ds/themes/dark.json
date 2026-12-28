@@ -1,0 +1,53 @@
+{
+	"name": "spotium-dark",
+	"type": "dark",
+	"extends": "zgx-dark",
+	"tokens": {
+		"background": "#08080acc",
+		"popover.bg": "#2a2a2f",
+		"surface": { "sunken": "#000000c2", "base": "#ffffff08", "raised": "#ffffff0f", "overlay": "#1b1b1ee0" },
+		"text": {
+			"primary": "#ededef",
+			"secondary": "alpha({text.primary}, 0.62)",
+			"tertiary": "alpha({text.primary}, 0.52)",
+			"disabled": "alpha({text.primary}, 0.28)"
+		},
+		"border": "#ffffff12",
+		"border.subtle": "#ffffff0a",
+		"border.strong": "#ffffff2e",
+		"accent": "#7fd9b0",
+		"accent.hover": "#97e4c0",
+		"accent.text": "#0b0b0c",
+		"hover": "#ffffff0d",
+		"pressed": "#ffffff17",
+		"focus.ring": "alpha({accent}, 0.6)",
+		"shadow": { "sm": "0 1 2 0 #00000059", "md": "0 4 12 0 #00000066", "lg": "0 12 32 0 #00000080" },
+		"scrollbar": { "thumb": "#ffffff33", "thumb.active": "#ffffff5c", "track": "#00000000" },
+		"app": {
+			"wash": "#1313168c",
+			"page": "#131316",
+			"panel": "#1a1a1e99",
+			"glass": "#1c1c1f99",
+			"bar": "#1a1a1ec7",
+			"island": "#26262bb8",
+			"island.edge": "#ffffff1a",
+			"island.shadow": "0 14 40 0 #0000007a",
+			"selected": "#ebebeb24",
+			"well": "#ffffff12",
+			"field": "#ebebeb0f",
+			"field.hover": "#ebebeb1a",
+			"primary": "#ececee",
+			"primary.hover": "#ffffff",
+			"primary.pressed": "#d2d2d7",
+			"primary.text": "#0b0b0c",
+			"quiet": "#ffffff14",
+			"quiet.hover": "#ffffff1f",
+			"quiet.pressed": "#ffffff29",
+			"heart": "#ff7a93",
+			"danger": "#f87171",
+			"groove": "#ffffff26",
+			"menu": "#1c1c1f",
+			"pane": "#141417f5"
+		}
+	}
+}
